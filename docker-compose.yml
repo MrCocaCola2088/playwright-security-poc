@@ -1,0 +1,10 @@
+# Local, intentionally vulnerable target for this POC.
+# OWASP Juice Shop – https://owasp.org/www-project-juice-shop/
+# Bound to 127.0.0.1 only so it is not exposed on your network.
+#   docker compose up -d
+#   until curl -sf http://localhost:3000/rest/admin/application-version; do sleep 2; done
+services:
+  juice-shop:
+    image: bkimminich/juice-shop
+    ports:
+      - "127.0.0.1:3000:3000"
